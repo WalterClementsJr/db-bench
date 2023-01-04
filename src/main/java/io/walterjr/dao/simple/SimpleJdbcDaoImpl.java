@@ -31,7 +31,7 @@ public abstract class SimpleJdbcDaoImpl<T, V> implements SimpleJdbcDao<T, V> {
         return false;
     }
 
-    protected List<T> getFromQuery(String sql, Mapper<T> rowMapper, Object... parameters) {
+    protected <T> List<T> getFromQuery(String sql, Mapper<T> rowMapper, Object... parameters) {
         List<T> results = new ArrayList<>();
 
         try (Connection connection = DatabaseConnector.getConnection()) {

@@ -27,13 +27,12 @@ public class Util {
         List<String> data = new ArrayList<>();
 
         URL resource = GenerateData.class.getClassLoader().getResource(filename);
-        // null check
         if (resource == null) {
             System.out.println("File not found");
             return data;
         }
         try (Stream<String> stream = Files.lines(Path.of(resource.toURI()))) {
-            data.addAll(stream.toList());
+            data.addAll(stream.collect(Collectors.toList()));
         } catch (IOException | URISyntaxException e) {
             e.printStackTrace();
         }
@@ -55,7 +54,7 @@ public class Util {
         return content.toString();
     }
 
-    public static String convertToCSV(String[] data) {
+    private static String convertToCSV(String[] data) {
         return Stream.of(data)
                 .map(Util::escapeSpecialCharacters)
                 .collect(Collectors.joining(","));
@@ -63,20 +62,23 @@ public class Util {
 
     public static void writeToCsv(String filename, List<Employee> data) {
         List<String[]> dataLines = new ArrayList<>();
-        dataLines.add(new String[]{"first_name", "last_name", "email", "uuid", "birthdate"});
+        dataLines.add(new String[]{"first_name", "last_name", "email", "uuid", "birthdate", "dept_id"});
 
         data.forEach(e -> dataLines.add(new String[]{
                 e.getFirstName(),
                 e.getLastName(),
                 e.getEmail(),
                 e.getUuid().toString(),
-                e.getBirthDate().format(DATE_TIME_FORMATTER)
+                e.getBirthDate().format(DATE_TIME_FORMATTER),
+                e.getDeptId().toString()
         }));
         File csvOutputFile = new File(filename);
+
         try (PrintWriter pw = new PrintWriter(csvOutputFile)) {
-            dataLines.stream()
-                    .map(Util::convertToCSV)
-                    .forEach(pw::append);
+            dataLines.forEach(strings -> {
+                pw.append(convertToCSV(strings));
+                pw.append('\n');
+            });
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         }

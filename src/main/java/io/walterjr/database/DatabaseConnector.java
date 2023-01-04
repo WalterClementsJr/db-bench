@@ -11,6 +11,7 @@ public class DatabaseConnector {
     private DatabaseConnector() {
 
     }
+
     private static PGSimpleDataSource dataSource = null;
 
     public static Connection getConnection() throws SQLException {

@@ -1,6 +1,8 @@
 package io.walterjr.script;
 
+import io.walterjr.dao.simple.DepartmenSimpleDaoImpl;
 import io.walterjr.database.DatabaseConnector;
+import io.walterjr.entity.Department;
 import io.walterjr.entity.Employee;
 
 import java.sql.Connection;
@@ -15,7 +17,7 @@ import static io.walterjr.script.Util.getData;
 
 
 public class GenerateData {
-    private static int ROWS_COUNT;
+    private static final int ROWS_COUNT = 3000000;
     public static final ResourceBundle BUNDLE = ResourceBundle.getBundle("benchmark");
 
     private static List<String> emails;
@@ -27,11 +29,16 @@ public class GenerateData {
     public static final String SQL_INSERT = "INSERT INTO public.\"EMPLOYEE\"(first_name, last_name, email, uuid, birthdate) VALUES(?,?,?,?,?)";
 
     public static void main(String[] args) {
-        ROWS_COUNT = Integer.parseInt(BUNDLE.getString("rows"));
+        DepartmenSimpleDaoImpl departmentDao = new DepartmenSimpleDaoImpl();
+        List<Department> departments = departmentDao.findAll();
 
         List<Employee> list = generateRandomEmployees(ROWS_COUNT);
 
-        save(list, true);
+        setRandomDepartment(list, departments);
+
+        Util.writeToCsv("employee.csv", list);
+
+//        save(list, true);
     }
 
     private static void getDataFromFiles() {
@@ -66,6 +73,12 @@ public class GenerateData {
             data.add(emp);
         }
         return data;
+    }
+
+    public static void setRandomDepartment(List<Employee> employees, List<Department> departments) {
+        for (Employee e : employees) {
+            e.setDeptId(departments.get(RANDOM.nextInt(departments.size())).getId());
+        }
     }
 
     public static boolean save(List<Employee> employees, boolean saveBatch) {

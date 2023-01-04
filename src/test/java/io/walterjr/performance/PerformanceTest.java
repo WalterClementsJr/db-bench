@@ -1,6 +1,6 @@
 package io.walterjr.performance;
 
-import io.walterjr.dao.simple.EmployeeDao;
+import io.walterjr.dao.simple.EmployeeDaoSimpleImpl;
 import io.walterjr.entity.Employee;
 import org.junit.jupiter.api.Test;
 
@@ -13,7 +13,7 @@ public class PerformanceTest {
         long start = System.currentTimeMillis();
 
 
-        EmployeeDao dao = new EmployeeDao();
+        EmployeeDaoSimpleImpl dao = new EmployeeDaoSimpleImpl();
         List<Employee> list = dao.findAll();
 
         long end = System.currentTimeMillis();

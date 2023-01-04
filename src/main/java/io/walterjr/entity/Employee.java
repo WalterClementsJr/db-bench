@@ -10,6 +10,7 @@ public class Employee {
     private String email;
     private UUID uuid;
     private LocalDate birthDate;
+    private Integer deptId;
 
     public Integer getId() {
         return id;
@@ -59,6 +60,14 @@ public class Employee {
         this.birthDate = birthDate;
     }
 
+    public Integer getDeptId() {
+        return deptId;
+    }
+
+    public void setDeptId(int deptId) {
+        this.deptId = deptId;
+    }
+
     @Override
     public String toString() {
         return "Employee{" +
@@ -68,6 +77,7 @@ public class Employee {
                 ", email='" + email + '\'' +
                 ", uuid=" + uuid +
                 ", birthDate=" + birthDate +
+                ", deptId=" + deptId +
                 '}';
     }
 }

@@ -71,15 +71,15 @@ Rows Removed by Filter: 1699382 Buffers: shared hit=13670 read=48005 Planning Ti
 # Java get from db
 
 ## Hand mapping
-- with select *: 5.000.000 records: around 10s to 11s
-- with select each field: same as above
+- 3.000.000 records: 13s - 15s (must be the extra foreign column)
+- 5.000.000 records: 10s - 11s
 
 ## Hibernate
 - 5.000.000 records
 
   ### (use criteria):
-  1. first call 40s, later calls [29.2s, 27.1s, 27.1s, 28.5s]
-  2. first call 31.4s, later calls [27s, 27.6s, 28s, 27.7s]
+  1. first call 40s, subsequent calls [29.2s, 27.1s, 27.1s, 28.5s]
+  2. first call 31.4s, subsequent calls [27s, 27.6s, 28s, 27.7s]
 
   ### (use hql select from):
   1. 1st call 52.6s, subsequent calls [31.8s, 35.2s, 30.2s, 30s]

@@ -13,6 +13,7 @@ public class EmployeeMapper implements Mapper<Employee> {
     public static final String COL_UUID = "uuid";
     public static final String COL_BIRTHDATE = "birthdate";
     public static final String COL_EMAIL = "email";
+    public static final String COL_DEPT_ID = "dept_id";
 
     @Override
     public Employee mapRow(ResultSet rs) {
@@ -24,11 +25,12 @@ public class EmployeeMapper implements Mapper<Employee> {
             e.setUuid(UUID.fromString(rs.getString(COL_UUID)));
             e.setBirthDate(rs.getDate(COL_BIRTHDATE).toLocalDate());
             e.setEmail(rs.getString(COL_EMAIL));
+            e.setDeptId(rs.getInt(COL_DEPT_ID));
 
             return e;
         } catch (SQLException ex) {
             ex.printStackTrace();
-            return null;
         }
+        return null;
     }
 }
